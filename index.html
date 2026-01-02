@@ -6,11 +6,12 @@
     <title>cuure.health - Professional Home Healthcare Services</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+<div id="top"></div>
 <body>
     <!-- Header -->
     <header>
         <nav>
-            <a href="/" class="logo">
+            <a href="#top" class="logo">
                 <img src="images/cuure.jpg" alt="Cuure Health Logo">
             </a>
 
@@ -21,30 +22,52 @@
                 <li><a href="#booking">Book Appointment</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <button class="menu-toggle">
+            <button type="button" class="menu-toggle">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-            <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})">Book Now</button>
+            <a href="https://wa.me/917483068353?text=Hello%20I%20want%20to%20book%20an%20appointment"
+   class="nav-cta"
+   target="_blank">
+  Book Now
+</a>
+
         </nav>
         <div class="mobile-menu" id="mobileMenu">
             <a href="#about">About</a>
             <a href="#services">Services</a>
             <a href="#why">Why Us</a>
-            <a href="#booking">Book Appointment</a>
+            <!-- <a href="#booking">Book Appointment</a> -->
             <a href="#contact">Contact</a>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="hero">
-        <h1>Doctor Care at Your Doorstep</h1>
-        <p>Certified doctors and medical professionals visiting your home for treatment. Affordable, convenient, and trusted healthcare.</p>
-        <div class="hero-buttons">
-            <button class="btn btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})">Book Appointment</button>
-            <button class="btn btn-secondary" onclick="alert('Call: +91-XXXXXXXXXX')">Call Now</button>
-        </div>
+   <section class="hero">
+  <h1>Doctor Care at Your Doorstep</h1>
+  <div class="hero-image-top">
+    <img src="images/medicare.jpeg" alt="Doctor at home">
+  </div>
+
+  <p>
+    Certified doctors and medical professionals visiting your home for treatment.
+    Affordable, convenient, and trusted healthcare.
+  </p>
+
+  <div class="hero-buttons">
+   <a href="https://wa.me/917483068353?text=Hello%20I%20want%20to%20book%20an%20appointment"
+   class="btn btn-primary"
+   target="_blank">
+  Book Appointment
+</a>
+
+
+    <button class="btn btn-secondary"
+      onclick="alert('Call: +91-7483068353')">
+      Call Now
+    </button>
+  </div>
         <div class="trust-badges">
             <div class="badge">
                 <div class="badge-icon">✓</div>
@@ -202,7 +225,8 @@
     </section>
 
     <!-- Booking Form -->
-     <section class="booking" id="booking">
+     <section class="booking hidden" id="booking">
+
         <div class="section-container">
             <div class="booking-container">
                 <h2>Book Your Appointment</h2>
@@ -224,6 +248,16 @@
                         <input type="text" id="address" name="address" placeholder="Enter your complete address" required>
                         <span class="form-error">Please enter your address</span>
                     </div>
+                    <div class="form-group">
+    <label for="doctor">Select Doctor</label>
+    <select id="doctor" name="doctor" required>
+        <option value="">Select a doctor</option>
+        <option value="rohit">Dr Rohit</option>
+        <option value="shreyas">Dr Shreyas</option>
+    </select>
+    <span class="form-error">Please select a doctor</span>
+</div>
+
 
                     <div class="form-group">
                         <label for="service">Service Required</label>
@@ -241,14 +275,15 @@
 
                     <div class="form-group">
                         <label for="date">Preferred Date</label>
-                        <input type="date" id="date" name="date" required>
+                        <input type="date" id="date" name="date" required min="">
                         <span class="form-error">Please select a date</span>
                     </div>
 
                     <div class="form-group">
                         <label for="time">Preferred Time</label>
                         <select id="time" name="time" required>
-                            <option value="">Select a time</option>
+                            <option value="" disabled selected>Select a time</option>
+
                         </select>
                         <span class="form-error">Please select a time</span>
                     </div>
@@ -325,19 +360,21 @@
 
                     <div class="contact-item">
                         <h4>📞 Phone</h4>
-                        <a href="tel:+917483068353">+91 7483068353</a>
+                        <a href="tel:+91 7483068353">+917483068353</a>
+                        <br>
+                        <a href="tel:08213156014">08213156014</a>
                         <p>Available 24/7 for emergency calls</p>
                     </div>
 
                     <div class="contact-item">
                         <h4>📧 Email</h4>
-                        <a href="mailto:support@cuure.health.com">support@cuure.health.com</a>
+                        <a href="enquire@cuure.health">enquire@cuure.health</a>
                         <p>Response within 2 hours</p>
                     </div>
 
                     <div class="contact-item">
                         <h4>💬 WhatsApp</h4>
-                        <a href="https://wa.me/917483068353">+91 7483068353</a>
+                        <a href="https://wa.me/+917483068353">+917483068353</a>
                         <p>Quick support via WhatsApp</p>
                     </div>
 
@@ -403,7 +440,7 @@
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/917483068353" class="whatsapp-btn" target="_blank" title="Chat on WhatsApp">
+    <a href="https://wa.me/+917483068353" class="whatsapp-btn" target="_blank" title="Chat on WhatsApp">
         <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon" width="28" height="28">
     </a>
 
