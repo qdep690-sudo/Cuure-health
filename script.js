@@ -289,3 +289,31 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 })();
+document.getElementById("bookingForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value,
+    phone: document.getElementById("phone").value,
+    address: document.getElementById("address").value,
+    service: document.getElementById("service").value,
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    notes: document.getElementById("notes").value
+  };
+
+  try {
+    const res = await fetch("http://localhost:5000/book", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+    document.getElementById("status-msg").innerText = result.message;
+    this.reset();
+
+  } catch (err) {
+    document.getElementById("status-msg").innerText = "Booking failed. Try again.";
+  }
+});
