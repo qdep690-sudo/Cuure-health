@@ -22,7 +22,8 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#why">Why Us</a></li>
-                <li><a href="#booking">Book Appointment</a></li>
+                <!-- <li><a href="#booking">Book Appointment</a></li> -->
+                <li><a href="#doctors">Doctors</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <button type="button" class="menu-toggle">
@@ -41,6 +42,7 @@
             <a href="#about">About</a>
             <a href="#services">Services</a>
             <a href="#why">Why Us</a>
+            <a href="#doctors">Doctors</a>
             <!-- <a href="#booking">Book Appointment</a> -->
             <a href="#contact">Contact</a>
         </div>
@@ -226,6 +228,74 @@
             </div>
         </div>
     </section>
+    <!-- <section id="doctors"> -->
+  <!-- <h2>Our Doctors</h2>
+
+  <div class="doctor-grid">
+
+    <div class="doctor-card">
+      <img src="images/doctor1.jpg" alt="Dr Shreyas">
+      <h3>Dr. Shreyas</h3>
+      <p>General Physician</p>
+      <button onclick="openDoctor('shreyas')">Quick View</button>
+    </div>
+
+    <div class="doctor-card">
+      <img src="images/doctor2.jpg" alt="Dr Rohith">
+      <h3>Dr. Rohith</h3>
+      <p>General Physician</p>
+      <button onclick="openDoctor('rohith')">Quick View</button>
+    </div>
+
+  </div>
+</section> -->
+<!-- Doctors Carousel -->
+<!-- <section class="testimonials-carousel doctors-carousel">
+    <div class="container">
+        <h2 class="section-title">Our Doctors</h2>
+
+        <div class="carousel-container">
+            <button class="carousel-btn prev" id="doctorPrevBtn" aria-label="Previous doctor">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="testimonial-track" id="doctorTrack">
+                <!-- Doctor card will be rendered by JS -->
+            <!-- </div>
+
+            <button class="carousel-btn next" id="doctorNextBtn" aria-label="Next doctor">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section> --> -->
+<section class="doctor-carousel">
+  <div class="container">
+    <h2 class="section-title light">Our Doctors</h2>
+
+    <div class="doctor-carousel-container">
+
+      <!-- Left Arrow -->
+      <button class="carousel-btn prev" id="docPrev">
+        ‹
+      </button>
+
+      <!-- Card -->
+      <div class="doctor-track" id="doctorTrack">
+        <!-- JS will inject doctor -->
+      </div>
+
+      <!-- Right Arrow -->
+      <button class="carousel-btn next" id="docNext">
+        ›
+      </button>
+
+    </div>
+  </div>
+</section>
+
+
+
 
     <!-- Booking Form -->
      <section class="booking hidden" id="booking">
@@ -371,7 +441,9 @@
 
                     <div class="contact-item">
                         <h4>📧 Email</h4>
-                        <a href="enquire@cuure.health">enquire@cuure.health</a>
+                        <a href="mailto:enquire@cuure.health">
+                            enquire@cuure.health
+                        </a>
                         <p>Response within 2 hours</p>
                     </div>
 
@@ -446,6 +518,17 @@
     <a href="https://wa.me/+917483068353" class="whatsapp-btn" target="_blank" title="Chat on WhatsApp">
         <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon" width="28" height="28">
     </a>
+<!-- Doctor Quick View Modal -->
+<!-- <div id="doctorModal" class="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeDoctor()">&times;</span>
+
+    <img id="docImg" src="">
+    <h2 id="docName"></h2>
+    <p id="docSpec"></p>
+    <p id="docExp"></p>
+  </div>
+</div> -->
 
     <script src="script.js"></script>
 </body>

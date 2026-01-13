@@ -234,4 +234,230 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+  // const doctors = {
+  //   shreyas: {
+  //     name: "Dr. Shreyas",
+  //     spec: "MBBS, MD – General Physician",
+  //     exp: "8+ years experience",
+  //     img: "images/doctor1.jpg"
+  //   },
+  //   rohith: {
+  //     name: "Dr. Rohith",
+  //     spec: "MBBS – General Physician",
+  //     exp: "10+ years experience",
+  //     img: "images/doctor2.jpg"
+  //   }
+  // };
+
+  // function openDoctor(id) {
+  //   const doc = doctors[id];
+  //   document.getElementById("docImg").src = doc.img;
+  //   document.getElementById("docName").innerText = doc.name;
+  //   document.getElementById("docSpec").innerText = doc.spec;
+  //   document.getElementById("docExp").innerText = doc.exp;
+
+  //   document.getElementById("doctorModal").style.display = "block";
+  // }
+
+  // function closeDoctor() {
+  //   document.getElementById("doctorModal").style.display = "none";
+  // }
+
+  // window.onclick = function(e) {
+  //   const modal = document.getElementById("doctorModal");
+  //   if (e.target === modal) {
+  //     closeDoctor();
+  //   }
+  // };
+  // Doctors Carousel
+// const doctors = [
+//   {
+//     name: "Dr. Rohith Kumar",
+//     post: "Resident Physician – Internal Medicine",
+//     experience: "8+ Years",
+//     regNo: "KMC/2016/45872",
+//     qualification: "MBBS, MD (General Medicine)",
+//     image: "images/doctor1.jpg"
+//   },
+//   {
+//     name: "Dr. Ananya Rao",
+//     post: "Consultant – Family Medicine",
+//     experience: "6+ Years",
+//     regNo: "MCI/2018/32411",
+//     qualification: "MBBS, DNB",
+//     image: "images/doctor2.jpg"
+//   }
+// ];
+
+// let currentDoctor = 0;
+
+// const doctorTrack = document.getElementById("doctorTrack");
+// const doctorPrevBtn = document.getElementById("doctorPrevBtn");
+// const doctorNextBtn = document.getElementById("doctorNextBtn");
+
+// function renderDoctor(index) {
+//   const d = doctors[index];
+
+//   doctorTrack.innerHTML = `
+//     <div class="testimonial-card active">
+//         <div class="doctor-img">
+//             <img src="${d.image}" alt="${d.name}">
+//         </div>
+
+//         <p class="testimonial-text">
+//             <strong>${d.post}</strong><br><br>
+//             Experience: ${d.experience}<br>
+//             Registration No: ${d.regNo}
+//         </p>
+
+//         <div class="testimonial-author">
+//             <strong>${d.name}</strong>
+//             <span>${d.qualification}</span>
+//         </div>
+//     </div>
+//   `;
+// }
+
+// function nextDoctor() {
+//   currentDoctor = (currentDoctor + 1) % doctors.length;
+//   renderDoctor(currentDoctor);
+// }
+
+// function prevDoctor() {
+//   currentDoctor = (currentDoctor - 1 + doctors.length) % doctors.length;
+//   renderDoctor(currentDoctor);
+// }
+
+// if (doctorNextBtn && doctorPrevBtn) {
+//   doctorNextBtn.addEventListener("click", nextDoctor);
+//   doctorPrevBtn.addEventListener("click", prevDoctor);
+
+//   // Auto-slide doctors every 5 seconds
+//   setInterval(nextDoctor, 5000);
+// }
+
+// // Initial render
+// renderDoctor(currentDoctor);
+
+/* ===============================
+/* ===============================
+   DOCTOR CAROUSEL LOGIC (SAFE)
+================================ */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const doctors = [
+    {
+      name: "Dr. Rohith K",
+      role: "Registered Medical Practitioner",
+      kmc: "183073",
+      exp: "2 Years",
+      img: "images/rohith.png"
+    },
+    {
+      name: "Dr. Shreyas B",
+      role: "Registered Medical Practitioner",
+      kmc: "155488",
+      exp: "4 Years",
+      img: "images/rohith.png"
+    },
+    {
+      name: "Dr. Chandrashekar",
+      role: "Registered Medical Practitioner",
+      kmc: "50786",
+      exp: "1 Years",
+      img: "images/rohith.png"
+    },
+    {
+      name: "Dr. Bharath",
+      role: "Registered Medical Practitioner",
+      kmc: "123456",
+      exp: "1 Year",
+      img: "images/rohith.png"
+    },
+    {
+      name: "Dr. Soujanya",
+      role: "Registered Medical Practitioner",
+      kmc: "123457",
+      exp: "1 Year",
+      img: "images/rohith.png"
+    },
+    {
+      name: "Dr. Neha Naidu",
+      role: "Registered Medical Practitioner",
+      kmc: "123458",
+      exp: "1",
+      img: "images/rohith.png"
+    },
+    {
+      name: "Dr. Hemanth",
+      role: "Medicine Resident",
+      kmc: "123459",
+      exp: "1 Year",
+      img: "images/rohith.png"
+    },
+    {
+      name: "Dr. Anudeep",
+      role: "Medicine Resident",
+      kmc: "123460",
+      exp: "1 Year",
+      img: "images/rohith.png"
+    }
+  ];
+
+  let currentDoctor = 0;
+
+  const track = document.getElementById("doctorTrack");
+  const prev = document.getElementById("docPrev");
+  const next = document.getElementById("docNext");
+
+  if (!track || !prev || !next) return;
+
+  function renderDoctor(index) {
+    const d = doctors[index];
+
+    track.innerHTML = `
+      <div class="doctor-card-dark">
+
+        <div class="doctor-image-wrapper">
+          <img 
+            src="${d.img}" 
+            alt="${d.name}" 
+            onerror="this.onerror=null; this.src='images/doctor.png';"
+          >
+        </div>
+
+        <div class="doctor-role">${d.role}</div>
+
+        <div class="doctor-info">
+          <div>KMC No: <strong>${d.kmc}</strong></div>
+          <div>Experience: <strong>${d.exp}</strong></div>
+        </div>
+
+        <div class="doctor-name">${d.name}</div>
+
+      </div>
+    `;
+  }
+
+  function nextDoctor() {
+    currentDoctor = (currentDoctor + 1) % doctors.length;
+    renderDoctor(currentDoctor);
+  }
+
+  function prevDoctor() {
+    currentDoctor =
+      (currentDoctor - 1 + doctors.length) % doctors.length;
+    renderDoctor(currentDoctor);
+  }
+
+  prev.addEventListener("click", prevDoctor);
+  next.addEventListener("click", nextDoctor);
+
+  /* Auto-slide every 4 seconds (smooth & readable) */
+  setInterval(nextDoctor, 4000);
+
+  /* Initial render */
+  renderDoctor(currentDoctor);
+});
 
