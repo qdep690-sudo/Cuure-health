@@ -344,120 +344,181 @@ document.addEventListener("DOMContentLoaded", () => {
    DOCTOR CAROUSEL LOGIC (SAFE)
 ================================ */
 
+// document.addEventListener("DOMContentLoaded", () => {
+
+//   const doctors = [
+//     {
+//       name: "Dr. Rohith K",
+//       role: "Registered Medical Practitioner",
+//       kmc: "183073",
+//       exp: "2 Years",
+//       img: "images/rohith.jpeg"
+//     },
+//     {
+//       name: "Dr. Shreyas B",
+//       role: "Registered Medical Practitioner",
+//       kmc: "155488",
+//       exp: "3 Years",
+//       img: "images/rohith.png"
+//     },
+//     {
+//       name: "Dr. Chandrashekar",
+//       role: "Medicine Resident",
+//       kmc: "50786",
+//       exp: "1 Year",
+//       img: "images/rohith.png"
+//     },
+//     {
+//       name: "Dr. Soujanya",
+//       role: "Registered Medical Practitioner",
+//       kmc: "123457",
+//       exp: "1 Year",
+//       img: "images/rohith.png"
+//     },
+//     {
+//       name: "Dr. Bharath",
+//       role: "Registered Medical Practitioner",
+//       kmc: "123456",
+//       exp: "1 Year",
+//       img: "images/rohith.png"
+//     },
+//      {
+//       name: "Dr. Neha Naidu",
+//       role: "Registered Medical Practitioner",
+//       kmc: "123456",
+//       exp: "1 Year",
+//       img: "images/rohith.png"
+//     },
+//    {
+//       name: "Dr. Anudeep",
+//       role: "Medicine Resident",
+//       kmc: "123459",
+//       exp: "1 Year",
+//       img: "images/rohith.png"
+//     },
+//        {
+//       name: "Dr. Hemanth",
+//       role: "Medicine Resident",
+//       kmc: "123459",
+//       exp: "1 Year",
+//       img: "images/rohith.png"
+//     },
+//   ];
+
+//   const grid = document.getElementById("doctorsGrid");
+//   if (!grid) return;
+
+//   grid.innerHTML = doctors.map(d => `
+//     <div class="doctor-card">
+//       <img src="${d.img}" alt="${d.name}" 
+//            onerror="this.src='images/doctor.png'">
+      
+//       <div class="doctor-role">${d.role}</div>
+
+//       <div class="doctor-info">
+//         <div>KMC No: <strong>${d.kmc}</strong></div>
+//         <div>Experience: <strong>${d.exp}</strong></div>
+//       </div>
+
+//       <div class="doctor-name">${d.name}</div>
+//     </div>
+//   `).join("");
+// });
+
+
+//   function nextDoctor() {
+//     currentDoctor = (currentDoctor + 1) % doctors.length;
+//     renderDoctor(currentDoctor);
+//   }
+
+//   function prevDoctor() {
+//     currentDoctor =
+//       (currentDoctor - 1 + doctors.length) % doctors.length;
+//     renderDoctor(currentDoctor);
+//   }
+
+//   prev.addEventListener("click", prevDoctor);
+//   next.addEventListener("click", nextDoctor);
+
+//   /* Auto-slide every 4 seconds (smooth & readable) */
+//   setInterval(nextDoctor, 4000);
+
+//   /* Initial render */
+//   renderDoctor(currentDoctor);
+
+
+// document.addEventListener("visibilitychange", () => {
+//   if (document.hidden) {
+//     clearInterval(window.doctorInterval);
+//   } else {
+//     window.doctorInterval = setInterval(nextDoctor, 4000);
+//   }
+// });
 document.addEventListener("DOMContentLoaded", () => {
 
   const doctors = [
-    {
-      name: "Dr. Rohith K",
-      role: "Registered Medical Practitioner",
-      kmc: "183073",
-      exp: "2 Years",
-      img: "images/rohith.png"
-    },
-    {
-      name: "Dr. Shreyas B",
-      role: "Registered Medical Practitioner",
-      kmc: "155488",
-      exp: "4 Years",
-      img: "images/rohith.png"
-    },
-    {
-      name: "Dr. Chandrashekar",
-      role: "Registered Medical Practitioner",
-      kmc: "50786",
-      exp: "1 Years",
-      img: "images/rohith.png"
-    },
-    {
-      name: "Dr. Bharath",
-      role: "Registered Medical Practitioner",
-      kmc: "123456",
-      exp: "1 Year",
-      img: "images/rohith.png"
-    },
-    {
-      name: "Dr. Soujanya",
-      role: "Registered Medical Practitioner",
-      kmc: "123457",
-      exp: "1 Year",
-      img: "images/rohith.png"
-    },
-    {
-      name: "Dr. Neha Naidu",
-      role: "Registered Medical Practitioner",
-      kmc: "123458",
-      exp: "1",
-      img: "images/rohith.png"
-    },
-    {
-      name: "Dr. Hemanth",
-      role: "Medicine Resident",
-      kmc: "123459",
-      exp: "1 Year",
-      img: "images/rohith.png"
-    },
-    {
-      name: "Dr. Anudeep",
-      role: "Medicine Resident",
-      kmc: "123460",
-      exp: "1 Year",
-      img: "images/rohith.png"
-    }
+    { name: "Dr. Rohith K", role: "Registered Medical Practitioner", kmc: "183073", exp: "2 Years", img: "images/image.png" },
+    { name: "Dr. Shreyas B", role: "Registered Medical Practitioner", kmc: "155488", exp: "3 Years", img: "images/image.png" },
+    { name: "Dr. Chandrashekar", role: "Registered Medical Practitioner", kmc: "50786", exp: "1 Year", img: "images/image.png" },
+    { name: "Dr. Soujanya", role: "Registered Medical Practitioner", kmc: "123457", exp: "1 Year", img: "images/image.png" },
+    { name: "Dr. Bharath", role: "Registered Medical Practitioner", kmc: "123456", exp: "1 Year", img: "images/image.png" },
+    { name: "Dr. Neha Naidu", role: "Registered Medical Practitioner", kmc: "123456", exp: "1 Year", img: "images/image.png" },
+    { name: "Dr. Anudeep", role: "Medicine Resident", kmc: "123459", exp: "1 Year", img: "images/image.png" },
+    { name: "Dr. Hemanth", role: "Medicine Resident", kmc: "123459", exp: "1 Year", img: "images/image.png" },
   ];
 
-  let currentDoctor = 0;
+  const track = document.getElementById("doctorsTrack");
+  const prevBtn = document.getElementById("docPrev");
+  const nextBtn = document.getElementById("docNext");
 
-  const track = document.getElementById("doctorTrack");
-  const prev = document.getElementById("docPrev");
-  const next = document.getElementById("docNext");
+  const PER_PAGE = 3;
+  let currentPage = 0;
 
-  if (!track || !prev || !next) return;
+  if (!track || !prevBtn || !nextBtn) return;
 
-  function renderDoctor(index) {
-    const d = doctors[index];
+  // Split doctors into groups of 3
+  const pages = [];
+  for (let i = 0; i < doctors.length; i += PER_PAGE) {
+    pages.push(doctors.slice(i, i + PER_PAGE));
+  }
 
-    track.innerHTML = `
-      <div class="doctor-card-dark">
-
-        <div class="doctor-image-wrapper">
-          <img 
-            src="${d.img}" 
-            alt="${d.name}" 
-            onerror="this.onerror=null; this.src='images/doctor.png';"
-          >
+  // Render pages
+  track.innerHTML = pages.map(page => `
+    <div class="doctor-page">
+      ${page.map(d => `
+        <div class="doctor-card">
+          <img src="${d.img}" onerror="this.src='images/doctor.png'">
+          <div class="doctor-role">${d.role}</div>
+          <div class="doctor-info">
+            <div>KMC No: <strong>${d.kmc}</strong></div>
+            <div>Experience: <strong>${d.exp}</strong></div>
+          </div>
+          <div class="doctor-name">${d.name}</div>
         </div>
+      `).join("")}
+    </div>
+  `).join("");
 
-        <div class="doctor-role">${d.role}</div>
-
-        <div class="doctor-info">
-          <div>KMC No: <strong>${d.kmc}</strong></div>
-          <div>Experience: <strong>${d.exp}</strong></div>
-        </div>
-
-        <div class="doctor-name">${d.name}</div>
-
-      </div>
-    `;
+  function updateSlider() {
+    track.style.transform = `translateX(-${currentPage * 100}%)`;
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage === pages.length - 1;
   }
 
-  function nextDoctor() {
-    currentDoctor = (currentDoctor + 1) % doctors.length;
-    renderDoctor(currentDoctor);
-  }
+  nextBtn.addEventListener("click", () => {
+    if (currentPage < pages.length - 1) {
+      currentPage++;
+      updateSlider();
+    }
+  });
 
-  function prevDoctor() {
-    currentDoctor =
-      (currentDoctor - 1 + doctors.length) % doctors.length;
-    renderDoctor(currentDoctor);
-  }
+  prevBtn.addEventListener("click", () => {
+    if (currentPage > 0) {
+      currentPage--;
+      updateSlider();
+    }
+  });
 
-  prev.addEventListener("click", prevDoctor);
-  next.addEventListener("click", nextDoctor);
-
-  /* Auto-slide every 4 seconds (smooth & readable) */
-  setInterval(nextDoctor, 4000);
-
-  /* Initial render */
-  renderDoctor(currentDoctor);
+  updateSlider();
 });
 

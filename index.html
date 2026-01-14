@@ -6,6 +6,12 @@
     <title>cuure.health - Professional Home Healthcare Services</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="preload" as="image" href="images/doctorconsultation.jpg">
+<link rel="preload" as="image" href="images/nursingcare.jpg">
+<link rel="preload" as="image" href="images/physiotherapy.jpg">
+<link rel="preload" as="image" href="images/labtest.jpg">
+<link rel="preload" as="image" href="images/elderlycare.jpg">
+<link rel="preload" as="image" href="images/24.png">
 
 
 </head>
@@ -124,7 +130,8 @@
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">
-                        <img src="images/doctorconsultation.jpg" loading="lazy" alt="Doctor Consultation">
+                        <img src="images/doctorconsultation.jpg"   loading="eager"
+  decoding="async" alt="Doctor Consultation">
                     </div>
                     <h4>Doctor Consultation</h4>
                     <p>Expert medical advice from certified doctors for all health concerns.</p>
@@ -132,7 +139,8 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <img src="images/nursingcare.jpg" loading="lazy" alt="Nursing Care">
+                        <img src="images/nursingcare.jpg"   loading="eager"
+  decoding="async" alt="Nursing Care">
                     </div>
                     <h4>Nursing Care</h4>
                     <p>Professional nursing services including wound care and injections.</p>
@@ -140,7 +148,8 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <img src="images/physiotherapy.jpg" loading="lazy" alt="Physiotherapy">
+                        <img src="images/physiotherapy.jpg"   loading="eager"
+  decoding="async" alt="Physiotherapy">
                     </div>
                     <h4>Physiotherapy</h4>
                     <p>Customized rehabilitation and physical therapy sessions.</p>
@@ -148,7 +157,8 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <img src="images/labtest.jpg" loading="lazy" alt="Lab Tests at Home">
+                        <img src="images/labtest.jpg"   loading="eager"
+  decoding="async" alt="Lab Tests at Home">
                     </div>
                     <h4>Lab Tests at Home</h4>
                     <p>Convenient blood tests and diagnostic sampling at home.</p>
@@ -156,7 +166,8 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <img src="images/elderlycare.jpg" loading="lazy" alt="Elderly Care">
+                        <img src="images/elderlycare.jpg"   loading="eager"
+  decoding="async" alt="Elderly Care">
                     </div>
                     <h4>Elderly Care</h4>
                     <p>Specialized care for senior citizens with chronic conditions.</p>
@@ -164,7 +175,8 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <img src="images/24.png" loading="lazy" alt="Emergency Visit">
+                        <img src="images/24.png"   loading="eager"
+  decoding="async" alt="Emergency Visit">
                     </div>
                     <h4>24/7 Emergency Visit</h4>
                     <p>Round-the-clock emergency medical response.</p>
@@ -260,7 +272,7 @@
             </button>
 
             <div class="testimonial-track" id="doctorTrack">
-                <!-- Doctor card will be rendered by JS -->
+                enenDoctor card will be rendered by JS -->
             <!-- </div>
 
             <button class="carousel-btn next" id="doctorNextBtn" aria-label="Next doctor">
@@ -268,31 +280,31 @@
             </button>
         </div>
     </div>
-</section> --> -->
-<section class="doctor-carousel">
-  <div class="container">
-    <h2 class="section-title light">Our Doctors</h2>
+</section> --> 
+<section class="doctors light-theme" id="doctors">
+  <div class="section-container">
+    <h2 class="section-title">Our Doctors</h2>
 
-    <div class="doctor-carousel-container">
+    <div class="doctors-slider">
 
-      <!-- Left Arrow -->
-      <button class="carousel-btn prev" id="docPrev">
-        ‹
-      </button>
+      <!-- LEFT ARROW -->
+      <button class="doctor-nav prev" id="docPrev">‹</button>
 
-      <!-- Card -->
-      <div class="doctor-track" id="doctorTrack">
-        <!-- JS will inject doctor -->
+      <!-- VIEWPORT -->
+      <div class="doctors-viewport">
+        <div class="doctors-track" id="doctorsTrack">
+          <!-- Cards injected by JS -->
+        </div>
       </div>
 
-      <!-- Right Arrow -->
-      <button class="carousel-btn next" id="docNext">
-        ›
-      </button>
+      <!-- RIGHT ARROW -->
+      <button class="doctor-nav next" id="docNext">›</button>
 
     </div>
   </div>
 </section>
+
+
 
 
 
